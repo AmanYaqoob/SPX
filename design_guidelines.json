@@ -1,0 +1,106 @@
+{
+  "identity": {
+    "name": "E1 Cryo-Miner",
+    "vibe": "Futuristic, Cold, Valuable, Gamified",
+    "principles": [
+      "Fusion: Crypto Mining x Arctic Exploration",
+      "Emotion: The thrill of 'freezing' assets to capture value",
+      "Depth: Dark glass, neon glows, and 3D spatial interfaces"
+    ]
+  },
+  "typography": {
+    "headings": {
+      "family": "Unbounded, display",
+      "url": "https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&display=swap",
+      "usage": "Main titles, token balances, level indicators. Use font-black for impact.",
+      "class": "font-['Unbounded']"
+    },
+    "body": {
+      "family": "Outfit, sans-serif",
+      "url": "https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap",
+      "usage": "UI text, labels, descriptions.",
+      "class": "font-['Outfit']"
+    }
+  },
+  "colors": {
+    "palette": {
+      "background": "#020617",
+      "surface": "#0F172A",
+      "surface_highlight": "#1E293B",
+      "primary": "#06B6D4",
+      "primary_glow": "#22D3EE",
+      "secondary": "#6366F1",
+      "text_main": "#F8FAFC",
+      "text_muted": "#94A3B8",
+      "success": "#10B981",
+      "error": "#EF4444"
+    },
+    "gradients": {
+      "ice_glow": "bg-gradient-to-b from-cyan-400 to-blue-600",
+      "dark_glass": "bg-slate-950/60 backdrop-blur-xl border border-white/10",
+      "active_nav": "bg-cyan-500/10 text-cyan-400 shadow-[0_0_20px_-5px_rgba(6,182,212,0.5)]"
+    }
+  },
+  "layout": {
+    "structure": "Mobile-first. 100vh container. Fixed bottom navigation. Scrollable central area.",
+    "spacing": {
+      "container_padding": "p-6",
+      "section_gap": "gap-8",
+      "element_gap": "gap-4"
+    },
+    "grid_strategy": "Bento Grid for 'Earn' and 'Dashboard' stats. Single column for 'Feed'."
+  },
+  "components": {
+    "MiningInterface": {
+      "description": "The core interaction. A 3D Ice Cube in the center.",
+      "specs": "Use React Three Fiber. The cube should rotate slowly. On 'Hold', it spins faster and glows brighter. Particles (snow/frost) emit from it.",
+      "fallback": "If R3F fails, use a CSS 3D cube with 'transform-style: preserve-3d' and neon border glows."
+    },
+    "BottomNav": {
+      "description": "Floating glass bar at bottom.",
+      "style": "Fixed bottom-6 left-4 right-4 h-16 rounded-2xl bg-slate-900/80 backdrop-blur-lg border border-white/10 flex justify-around items-center shadow-2xl z-50",
+      "icons": "Use Lucide-react icons. Active state: Icon glows + small dot indicator below."
+    },
+    "TaskCard": {
+      "description": "List item for tasks.",
+      "style": "bg-slate-900/40 border border-white/5 rounded-xl p-4 flex items-center gap-4 hover:bg-slate-800/50 transition-all active:scale-95"
+    },
+    "StatsCard": {
+      "description": "Grid item for wallet/stats.",
+      "style": "bg-gradient-to-br from-slate-900 to-slate-900/50 border border-white/10 rounded-2xl p-5 flex flex-col gap-2 relative overflow-hidden. Add a subtle 'noise' texture overlay."
+    }
+  },
+  "visual_enhancers": {
+    "glassmorphism": "Use 'backdrop-blur-xl' and 'bg-white/5' for overlays.",
+    "glows": "Use 'shadow-[0_0_30px_-10px_rgba(6,182,212,0.3)]' for primary elements.",
+    "noise": "Add a fixed position div with a noise background image at 5% opacity over the entire app to give it a 'film/frost' grain.",
+    "borders": "1px solid borders with 'border-white/10' are mandatory for all cards to separate them from the dark background."
+  },
+  "assets": {
+    "images": {
+      "background_texture": "https://images.unsplash.com/photo-1760224254103-3dcc15e4ad9d?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "token_icon": "https://images.unsplash.com/photo-1642131449810-4960a9de20ce?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "ice_ref": "https://images.unsplash.com/photo-1741642823666-be2358972252?crop=entropy&cs=srgb&fm=jpg&q=85"
+    },
+    "icons": "lucide-react"
+  },
+  "instructions_to_main_agent": [
+    "1. INSTALL FONTS: Add the Google Fonts links for Unbounded and Outfit to public/index.html immediately.",
+    "2. SETUP TAILWIND: Update tailwind.config.js to include the new colors (cyan-400/500 as primary) and font families.",
+    "3. CREATE LAYOUT: Build a 'MobileLayout' component that handles the 100vh constraint and bottom nav.",
+    "4. BUILD MINING CUBE: Create a 'MiningCube.jsx' component. Try using @react-three/fiber and @react-three/drei. If you struggle with 3D, fallback to a high-fidelity CSS animation.",
+    "5. DATA-TESTID: Add data-testid to the mining button ('mining-trigger'), nav items ('nav-home', 'nav-earn'), and task items.",
+    "6. NO SCROLLBARS: Hide scrollbars in the main container but allow scrolling: 'scrollbar-hide' utility.",
+    "7. THEME: Force 'dark' class on the html element. This app is dark mode only."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Do not use generic centered layouts.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur).",
+    "Every interaction needs micro-animations - hover states, transitions.",
+    "Use 2-3x more spacing than feels comfortable.",
+    "Subtle grain textures, noise overlays, custom cursors.",
+    "NEVER use AI assistant Emoji characters.",
+    "Use sonner for toasts."
+  ]
+}
